@@ -36,4 +36,11 @@ export const CERTIFICATES_DATA: Certificate[] = [
     image: "/Certificates/certificate-4.jpg",
     certificateUrl: "/Certificates/certificate-4.pdf",
   },
+  {
+    id: "ai-agents-v2",
+    title:"AI Agents Fundamentals, v2",
+    provider: "Frontend Masters",
+    image:"/Certificates/certificate-5.jpg",
+    certificateUrl:"/Certificates/certificate-5.pdf"
+  }
 ];
