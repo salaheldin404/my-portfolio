@@ -28,6 +28,13 @@ export const CERTIFICATES_DATA: Certificate[] = [
     certificateUrl: "/Certificates/certificate-3.pdf",
   },
   {
+    id: "nodejs-foundation",
+    title: "Node.js Foundations: Core Concepts & Async Patterns",
+    provider: "Coursera",
+    image: "/Certificates/certificate-8.jpg",
+    certificateUrl: "/Certificates/certificate-8.pdf"
+  },
+  {
     id: "practical-prompt-engineering",
     title: "Practical Prompt Engineering",
     provider: "Frontend Masters",
@@ -42,5 +49,20 @@ export const CERTIFICATES_DATA: Certificate[] = [
     provider: "Frontend Masters",
     image:"/Certificates/certificate-5.jpg",
     certificateUrl:"/Certificates/certificate-5.pdf"
+  },
+  {
+    id: "ai-engineering-fundamentals",
+    title: "AI Engineering Fundamentals",
+    provider: "Frontend Masters",
+    image: "/Certificates/certificate-6.jpg",
+    certificateUrl: "/Certificates/certificate-6.pdf"
+  },
+    {
+    id: "harness-engineering",
+    title: "Harness Engineering & Agent Orchestration",
+    provider: "Frontend Masters",
+    image: "/Certificates/certificate-7.jpg",
+    certificateUrl: "/Certificates/certificate-7.pdf"
   }
+
 ];
