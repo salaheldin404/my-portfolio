@@ -1,39 +1,34 @@
-import { motion, Variants } from "framer-motion"
+"use client"
+
 import type { Certificate } from "../types"
 import { CertificateCard } from "./certificate-card"
-import { createFadeUpVariants, createStaggerVariants, reducedMotionVariants } from "@/modules/home/utils"
+import { ScrollReveal } from "@/modules/home/components/scroll-reveal"
+import { getRowStaggerDelay, useResponsiveColumns } from "@/modules/home/hooks/use-responsive-columns"
 
 type CertificatesGridProps = {
   certificates: Certificate[]
   shouldReduceMotion?: boolean
 }
 
-
 export const CertificatesGrid = ({ certificates, shouldReduceMotion = false }: CertificatesGridProps) => {
-  const containerVariants = shouldReduceMotion
-    ? reducedMotionVariants
-    : createStaggerVariants({ delayChildren: 0.08, staggerChildren: 0.15 })
-
-  const itemVariants: Variants = shouldReduceMotion
-    ? reducedMotionVariants
-    : createFadeUpVariants(16)
-
+  const columns = useResponsiveColumns({ base: 1, md: 3, lg: 4 })
 
   return (
-    <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.35 }} className="grid gap-5 grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
-      {certificates.map((certificate) => (
-        <motion.div
+    <div className="grid gap-5 grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
+      {certificates.map((certificate, index) => (
+        <ScrollReveal
           key={certificate.id}
-          variants={itemVariants}
-
+          distance={20}
+          delay={getRowStaggerDelay(index, columns, 0.1)}
+          shouldReduceMotion={shouldReduceMotion}
           className="break-inside-avoid h-full"
         >
           <CertificateCard
             certificate={certificate}
             shouldReduceMotion={shouldReduceMotion}
           />
-        </motion.div>
+        </ScrollReveal>
       ))}
-    </motion.div>
+    </div>
   )
 }

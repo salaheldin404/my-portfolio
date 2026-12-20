@@ -1,13 +1,12 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import { User } from "lucide-react"
 import Image from "next/image"
 import { ABOUT_CURRENT_FOCUS, ABOUT_FOCUS_AREAS, ABOUT_PROFILE, ABOUT_QUICK_FACTS } from "../data"
-import { GROUP_VIEWPORT } from "@/modules/home/constants"
 import type { AboutSectionCopy } from "../types"
-import { createFadeUpVariants, reducedMotionVariants } from "@/modules/home/utils"
 import { SectionHeader } from "@/modules/home/components/section-header"
+import { ScrollReveal } from "@/modules/home/components/scroll-reveal"
 import { WhatIFocusOn } from "./what-focus-on"
 import { CurrentFocus } from "./current-focus"
 import { QuickFacts } from "./quick-facts"
@@ -16,15 +15,11 @@ type AboutContentProps = {
   copy: AboutSectionCopy
 }
 
-const contentItemVariants = createFadeUpVariants(20)
-
 export const AboutContent = ({ copy }: AboutContentProps) => {
   const shouldReduceMotion = useReducedMotion() ?? false
-  const itemVariants = shouldReduceMotion ? reducedMotionVariants : contentItemVariants
 
   return (
     <div className="space-y-10">
-
       <SectionHeader
         eyebrow={copy.eyebrow}
         title={copy.title}
@@ -33,13 +28,10 @@ export const AboutContent = ({ copy }: AboutContentProps) => {
         shouldReduceMotion={shouldReduceMotion}
       />
 
-
-
-      <motion.div
-        variants={itemVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={GROUP_VIEWPORT}
+      <ScrollReveal
+        distance={20}
+        amount="some"
+        shouldReduceMotion={shouldReduceMotion}
         className="relative max-w-4xl overflow-hidden rounded-3xl border border-border/70 bg-card/70 p-5 shadow-sm sm:p-6"
       >
         <div
@@ -79,7 +71,7 @@ export const AboutContent = ({ copy }: AboutContentProps) => {
             </div>
           </div>
         </div>
-      </motion.div>
+      </ScrollReveal>
 
       <WhatIFocusOn items={ABOUT_FOCUS_AREAS} shouldReduceMotion={shouldReduceMotion} />
 

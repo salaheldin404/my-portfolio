@@ -1,15 +1,25 @@
-import { motion } from "framer-motion"
+"use client"
+
 import { ContactMethod } from "../types"
 import { ArrowUpRight } from "lucide-react"
-import { createFadeUpVariants, reducedMotionVariants } from "@/modules/home/utils"
+import { ScrollReveal } from "@/modules/home/components/scroll-reveal"
 
-const cardVariants = createFadeUpVariants(18)
+type ContactCardProps = {
+  method: ContactMethod
+  delay?: number
+  shouldReduceMotion: boolean
+}
 
-const ContactCard = ({ method, shouldReduceMotion }: { method: ContactMethod; shouldReduceMotion: boolean }) => {
+const ContactCard = ({ method, delay = 0, shouldReduceMotion }: ContactCardProps) => {
   const Icon = method.icon
-  const itemVariants = shouldReduceMotion ? reducedMotionVariants : cardVariants
+
   return (
-    <motion.div key={method.title} variants={itemVariants} className="h-full">
+    <ScrollReveal
+      distance={18}
+      delay={delay}
+      shouldReduceMotion={shouldReduceMotion}
+      className="h-full"
+    >
       <a
         href={method.href}
         target={method.external ? "_blank" : undefined}
@@ -30,7 +40,7 @@ const ContactCard = ({ method, shouldReduceMotion }: { method: ContactMethod; sh
           <p className="text-xs leading-relaxed text-muted-foreground">{method.description}</p>
         </div>
       </a>
-    </motion.div>
+    </ScrollReveal>
   )
 }
 
