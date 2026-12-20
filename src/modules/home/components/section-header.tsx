@@ -1,9 +1,8 @@
 "use client"
-import { motion } from "framer-motion"
+
 import { LucideIcon } from "lucide-react"
 import { IconType } from "react-icons"
-import { SECTION_VIEWPORT } from "../constants"
-import { createFadeUpVariants, reducedMotionVariants } from "../utils"
+import { ScrollReveal } from "./scroll-reveal"
 
 type SectionHeaderProps = {
   eyebrow: string
@@ -14,7 +13,6 @@ type SectionHeaderProps = {
   className?: string
   shouldReduceMotion: boolean
 }
-const contentItemVariants = createFadeUpVariants(20)
 
 export const SectionHeader = ({
   eyebrow,
@@ -28,12 +26,14 @@ export const SectionHeader = ({
   const titleClassName = compact
     ? "text-xl sm:text-2xl font-semibold tracking-tight text-foreground"
     : "text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground"
-  const itemVariants = shouldReduceMotion ? reducedMotionVariants : contentItemVariants
+
   return (
-    <motion.div variants={itemVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={SECTION_VIEWPORT} className={`space-y-3 ${className}`.trim()}>
+    <ScrollReveal
+      distance={20}
+      amount={0.2}
+      shouldReduceMotion={shouldReduceMotion}
+      className={`space-y-3 ${className}`.trim()}
+    >
       <div className="inline-flex items-center gap-2 text-primary text-[10px] font-semibold uppercase tracking-[0.24em] select-none">
         {Icon ? <Icon className="size-3.5" aria-hidden="true" /> : null}
         <span>{eyebrow}</span>
@@ -46,6 +46,6 @@ export const SectionHeader = ({
           </p>
         ) : null}
       </div>
-    </motion.div>
+    </ScrollReveal>
   )
 }
